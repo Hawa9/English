@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Number Fun 1–10</title>
+<meta name="claude:search" content="A set of four number games for kindergarten children learning 1 to 10: fill a ten frame by dragging items, count pictures and choose the number, trace numbers with a pencil, and type numbers into the circles of a worm. Home page to pick a game. Colorful, big buttons, spoken numbers.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6e0;--ink:#1d1d1d;--card:#f6f4f1;--edge:#d9663f;--line:#555;--cell:#fff;--ok:#2fb86f;--btn:#fff;--sel:#ffd23f;--bad:#ff5d73;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a3a;--ink:#fff4d6;--card:#2c2a55;--line:#b9b7e6;--cell:#38356b;--btn:#2c2a55}}
+:root[data-theme="dark"]{--bg:#1c1a3a;--ink:#fff4d6;--card:#2c2a55;--line:#b9b7e6;--cell:#38356b;--btn:#2c2a55}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka","Comic Sans MS","Trebuchet MS",sans-serif;min-height:100vh}
+main{max-width:620px;margin:0 auto;padding:12px}
+h1{text-align:center;font-size:clamp(2rem,8vw,3rem);margin:10px 0 4px}
+.sub{text-align:center;font-size:1.2rem;margin:0 0 16px}
+.menu{display:grid;gap:14px}
+.game{display:flex;align-items:center;gap:16px;background:var(--card);border:6px solid var(--edge);border-radius:28px;padding:14px 20px;color:var(--ink);text-decoration:none;font-size:clamp(1.4rem,6vw,2rem);font-weight:700}
+.game b{font-size:clamp(3rem,13vw,4.5rem)}
+.game:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible{outline:4px solid #5b5bd6;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.back{font-weight:700;font-size:1.05rem;padding:7px 14px;border-radius:999px;border:3px solid var(--ink);background:var(--btn);color:var(--ink);text-decoration:none}
+.score{font-weight:700;font-size:1.2rem}
+.card{background:var(--card);border:7px solid var(--edge);border-radius:28px;padding:14px 16px 18px;text-align:center}
+.big{font-size:clamp(6rem,28vw,10rem);font-weight:700;line-height:1;margin:0}
+.pill{font:inherit;font-size:1.05rem;font-weight:700;padding:6px 16px;border-radius:999px;border:3px solid var(--ink);background:var(--btn);color:var(--ink);cursor:pointer;margin:2px}
+.hint{margin:6px 0;font-size:1.05rem}
+.fr{display:grid;grid-template-columns:repeat(5,1fr);border:3px solid var(--line);margin:12px auto;max-width:520px;background:var(--cell)}
+.cell{aspect-ratio:1;border:2px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center;font-size:clamp(1.8rem,9vw,3rem);padding:0;font-family:inherit}
+.cell.f{animation:pop .25s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.cell.f,.bad{animation:none!important}}
+.tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:62px}
+.it{font-size:clamp(2rem,10vw,3rem);background:var(--btn);border:3px solid var(--line);border-radius:16px;padding:2px 8px;font-family:inherit;cursor:grab}
+.it:disabled{opacity:.3;cursor:not-allowed}
+.it,.cell{touch-action:none;user-select:none;-webkit-user-select:none}
+.ghost{position:fixed;font-size:3.4rem;pointer-events:none;transform:translate(-50%,-50%) scale(1.15);z-index:99;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.win{margin-top:12px;font-size:1.7rem;font-weight:700;text-align:center}
+.win button{display:block;margin:8px auto 0;font:inherit;font-weight:700;font-size:1.3rem;padding:10px 28px;border-radius:999px;border:3px solid var(--ink);background:var(--ok);color:#fff;cursor:pointer}
+.pics{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:clamp(2.4rem,10vw,3.6rem);line-height:1.2;margin:10px 0 14px;min-height:110px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ch{font:inherit;font-weight:700;font-size:clamp(3rem,13vw,4.5rem);padding:10px 0;border-radius:24px;border:5px solid var(--ink);background:var(--btn);color:var(--ink);cursor:pointer}
+.ch.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.bad{animation:shake .35s;border-color:var(--bad)}
+.body{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px auto 6px;padding-bottom:20vh}
+.hd{width:clamp(64px,20vw,84px);aspect-ratio:1;border-radius:50%;background:#3cc47c;border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,8vw,2.6rem)}
+.seg{width:clamp(54px,17vw,72px);aspect-ratio:1;padding:0;border-radius:50%;border:4px solid var(--ink);text-align:center;font:inherit;font-weight:700;font-size:clamp(1.5rem,7vw,2.4rem);color:#1d1d1d}
+.seg:disabled{opacity:.85}
+.seg.cur{border-color:#ffd23f;box-shadow:0 0 0 5px #ffd23f}
+.seg.done{background:var(--ok)!important;color:#fff;border-color:var(--ok)}
+.seg.bad{border-color:var(--bad)}
+#wsvg{display:block;margin:10px auto;width:min(84vw,360px);aspect-ratio:100/140;background:var(--cell);border:4px solid var(--edge);border-radius:24px;touch-action:none}
+</style>
+</head>
+<body>
+<main>
+
+<section data-v="home">
+  <h1>Number Fun 1–10</h1>
+  <p class="sub">Choose a game!</p>
+  <div class="menu">
+    <a class="game" href="#frame"><b>🔟</b>Fill the Frame</a>
+    <a class="game" href="#count"><b>👀</b>Count and Choose</a>
+    <a class="game" href="#worm"><b>✏️</b>Trace the Number</a>
+    <a class="game" href="#wormbody"><b>🐛</b>Number Worm</a>
+  </div>
+</section>
+
+<section data-v="frame" hidden>
+  <div class="top"><a class="back" href="#">🏠 Home</a><span class="score" id="fscore"></span></div>
+  <div class="card">
+    <p class="big" id="fbig"></p>
+    <button class="pill" id="fhear">🔊 Hear it</button>
+    <div class="fr" id="fframe"></div>
+    <p class="hint" id="fhint"></p>
+    <div class="tray" id="ftray"></div>
+  </div>
+  <div class="win" id="fwin" hidden><span id="fmsg"></span><button id="fnext">Next number</button></div>
+</section>
+
+<section data-v="count" hidden>
+  <div class="top"><a class="back" href="#">🏠 Home</a><span class="score" id="cscore"></span></div>
+  <div class="card">
+    <p class="hint" id="cq" style="font-size:1.6rem;font-weight:700"></p>
+    <button class="pill" id="chear">🔊 Ask again</button>
+    <div class="pics" id="cpics" aria-hidden="true"></div>
+    <div class="choices" id="cch"></div>
+  </div>
+  <div class="win" id="cwin" hidden><span id="cmsg"></span><button id="cnext">Next</button></div>
+</section>
+
+<section data-v="worm" hidden>
+  <div class="top"><a class="back" href="#">🏠 Home</a><span class="score" id="wscore"></span></div>
+  <div class="card">
+    <p class="hint" style="font-size:1.4rem;font-weight:700">Help the pencil write the number!</p>
+    <button class="pill" id="whear">🔊 Hear it</button><button class="pill" id="wredo">↺ Again</button>
+    <svg id="wsvg" viewBox="0 0 100 140" role="img" aria-label="Number tracing area"></svg>
+  </div>
+  <div class="win" id="wwin" hidden><span id="wmsg"></span><button id="wnext">Next number</button></div>
+</section>
+
+<section data-v="wormbody" hidden>
+  <div class="top"><a class="back" href="#">🏠 Home</a><span class="score" id="bscore"></span></div>
+  <div class="card">
+    <p class="hint" style="font-size:1.4rem;font-weight:700">Fill the worm with the numbers 1 to 10!</p>
+    <button class="pill" id="bhear">🔊 Hear it</button>
+    <div class="body" id="bbody"></div>
+  </div>
+  <div class="win" id="bwin" hidden><span id="bmsg"></span><button id="bnext">Play again</button></div>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const W=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const IT=[['🍎','apple'],['🦆','ducks'],['🎈','balloons'],['⚽','balls'],['🌸','flowers'],['🐟','fish'],['🐞','ladybugs'],['🍓','strawberries'],['⭐','stars'],['🐥','chicks']];
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=1.2;speechSynthesis.speak(u)}catch(e){}}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const deckOf=()=>shuf([1,2,3,4,5,6,7,8,9,10]);
+
+/* ---------- Game 1: Fill the Frame ---------- */
+let F={d:[],t:1,e:'',tot:4,c:[],fin:false,s:0};
+function fStart(){F.d=deckOf();F.s=0;fNew()}
+function fNew(){
+  F.t=F.d.pop();F.e=IT[F.t-1][0];F.tot=F.t+3;F.c=Array(10).fill(false);F.fin=false;
+  $('#fwin').hidden=true;$('#fscore').textContent='⭐ '+F.s+' / 10';$('#fbig').textContent=F.t;
+  $('#fhint').textContent='Put '+W[F.t]+' '+IT[F.t-1][1]+' in the frame. Drag them in, one by one.';
+  fRender(-1);say(W[F.t]);
+}
+const fN=()=>F.c.filter(Boolean).length;
+function fRender(fr){
+  const f=$('#fframe');f.innerHTML='';
+  F.c.forEach((on,i)=>{
+    const c=document.createElement('button');
+    c.className='cell'+(i===fr?' f':'');c.dataset.i=i;
+    c.setAttribute('aria-label',on?'Remove item':'Empty space');
+    c.textContent=on?F.e:'';
+    if(on)c.onpointerdown=e=>fDrag(e,i);
+    f.appendChild(c);
+  });
+  const t=$('#ftray');t.innerHTML='';
+  for(let k=0;k<F.tot-fN();k++){
+    const b=document.createElement('button');
+    b.className='it';b.textContent=F.e;b.disabled=F.fin;b.setAttribute('aria-label','Place item');
+    b.onpointerdown=e=>fDrag(e,-1);
+    b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fPlace(-1)}};
+    t.appendChild(b);
+  }
+}
+function fPlace(i){
+  if(F.fin)return;
+  if(i==null||i<0||F.c[i])i=F.c.indexOf(false);
+  if(i<0)return;
+  F.c[i]=true;
+  const n=fN();
+  if(n===F.t)F.fin=true;
+  fRender(i);
+  if(n===F.t){
+    F.s++;$('#fscore').textContent='⭐ '+F.s+' / 10';
+    const more=F.d.length>0;
+    $('#fmsg').textContent=more?'🎉 '+F.t+'! Great job! 🎉':'🏆 You finished all the numbers! 🏆';
+    $('#fnext').textContent=more?'Next number':'Play again';
+    $('#fwin').hidden=false;
+    say(more?W[n]+'! Great job!':W[n]+'! Amazing! You finished all the numbers!');
+  }else say(W[n]);
+}
+function fDrag(e,src){
+  if(F.fin)return;
+  e.preventDefault();
+  const el=e.currentTarget,x0=e.clientX,y0=e.clientY;
+  const g=document.createElement('div');g.className='ghost';g.textContent=F.e;document.body.appendChild(g);
+  let moved=false;
+  const mv=(x,y)=>{g.style.left=x+'px';g.style.top=y+'px'};
+  mv(x0,y0);el.style.opacity='.35';
+  const onm=ev=>{if(Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)>8)moved=true;mv(ev.clientX,ev.clientY)};
+  const onu=ev=>{
+    removeEventListener('pointermove',onm);removeEventListener('pointerup',onu);removeEventListener('pointercancel',onu);
+    g.remove();el.style.opacity='';
+    if(F.fin)return;
+    if(!moved){if(src<0)fPlace(-1);else{F.c[src]=false;fRender(-1)}return}
+    const hit=document.elementFromPoint(ev.clientX,ev.clientY);
+    const cell=hit&&hit.closest('.cell'),inF=hit&&hit.closest('#fframe');
+    if(src<0){if(inF)fPlace(cell?+cell.dataset.i:-1)}
+    else if(cell&&!F.c[+cell.dataset.i]){F.c[src]=false;F.c[+cell.dataset.i]=true;fRender(+cell.dataset.i)}
+    else if(!inF){F.c[src]=false;fRender(-1)}
+  };
+  addEventListener('pointermove',onm);addEventListener('pointerup',onu);addEventListener('pointercancel',onu);
+}
+$('#fhear').onclick=()=>say(W[F.t]);
+$('#fnext').onclick=()=>F.d.length?fNew():fStart();
+
+/* ---------- Game 2: Count and Choose ---------- */
+let C={d:[],n:1,s:0,lock:false};
+function cStart(){C.d=deckOf();C.s=0;cNew()}
+function cAsk(){const n=C.n;return 'How many '+(n===1?'apples':IT[n-1][1])+'?'}
+function cNew(){
+  C.n=C.d.pop();C.lock=false;
+  $('#cwin').hidden=true;$('#cscore').textContent='⭐ '+C.s+' / 10';
+  $('#cq').textContent=cAsk();
+  $('#cpics').textContent=IT[C.n-1][0].repeat(C.n);
+  const set=new Set([C.n]);
+  while(set.size<3)set.add(1+Math.floor(Math.random()*10));
+  const box=$('#cch');box.innerHTML='';
+  shuf([...set]).forEach(v=>{
+    const b=document.createElement('button');b.className='ch';b.textContent=v;b.setAttribute('aria-label','Number '+v);
+    b.onclick=()=>{
+      if(C.lock)return;
+      if(v===C.n){
+        C.lock=true;C.s++;b.classList.add('ok');$('#cscore').textContent='⭐ '+C.s+' / 10';
+        const more=C.d.length>0;
+        $('#cmsg').textContent=more?'🎉 Yes, '+v+'! 🎉':'🏆 You finished all the numbers! 🏆';
+        $('#cnext').textContent=more?'Next':'Play again';
+        $('#cwin').hidden=false;
+        say(more?W[v]+'! Great job!':W[v]+'! Amazing! You finished all the numbers!');
+      }else{
+        b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);say('Try again');
+      }
+    };
+    box.appendChild(b);
+  });
+  say(cAsk());
+}
+$('#chear').onclick=()=>say(cAsk());
+$('#cnext').onclick=()=>C.d.length?cNew():cStart();
+
+/* ---------- Game 3: Number Worm (tracing) ---------- */
+const tr=(s,k,dx)=>s.map(([x,y])=>[x*k+dx,y*k+70*(1-k)]);
+const D={
+ 0:[[[50,20],[32,32],[26,70],[32,108],[50,122],[68,108],[74,70],[68,32],[50,20]]],
+ 1:[[[38,38],[55,20],[55,120]]],
+ 2:[[[28,45],[34,28],[50,20],[66,28],[72,45],[64,66],[28,120],[76,120]]],
+ 3:[[[28,32],[40,20],[60,20],[72,35],[62,60],[48,68],[65,76],[74,95],[65,118],[45,124],[28,112]]],
+ 4:[[[62,20],[25,90],[78,90]],[[62,50],[62,120]]],
+ 5:[[[70,22],[34,22],[30,65],[48,58],[66,66],[74,90],[64,115],[45,122],[28,112]]],
+ 6:[[[66,25],[45,35],[32,60],[28,90],[38,115],[55,122],[70,112],[72,92],[60,78],[42,80],[30,92]]],
+ 7:[[[28,22],[74,22],[48,120]]],
+ 8:[[[50,70],[34,60],[32,40],[42,24],[58,24],[68,40],[66,60],[50,70],[32,85],[28,105],[40,120],[60,120],[72,105],[68,85],[50,70]]],
+ 9:[[[68,50],[60,25],[42,22],[30,40],[38,62],[58,64],[68,50],[66,85],[55,110],[38,122]]]
+};
+D[10]=[...D[1].map(s=>tr(s,.65,-8)),...D[0].map(s=>tr(s,.65,42))];
+function dens(s){const o=[s[0]];for(let i=1;i<s.length;i++){const a=s[i-1],b=s[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2));for(let k=1;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o}
+const P=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+let Wm={n:1,s:[],si:0,i:0,fin:false,act:false};
+function wStart(){Wm.n=1;wLoad()}
+function wLoad(){
+  Wm.s=D[Wm.n].map(dens);Wm.si=0;Wm.i=0;Wm.fin=false;Wm.act=false;
+  $('#wwin').hidden=true;$('#wscore').textContent='Number '+Wm.n+' of 10';
+  wRender();say('Write '+W[Wm.n]);
+}
+function trail(p,i){return '<polyline points="'+P(p.slice(0,i+1))+'" fill="none" stroke="#3cc47c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'}
+function wRender(){
+  let h='';
+  Wm.s.forEach(p=>{h+='<polyline points="'+P(p)+'" fill="none" stroke="var(--line)" stroke-opacity=".4" stroke-width="8" stroke-dasharray="1 7" stroke-linecap="round" stroke-linejoin="round"/>'});
+  Wm.s.forEach((p,k)=>{if(k<Wm.si||Wm.fin)h+=trail(p,p.length-1);else if(k===Wm.si&&Wm.i>0)h+=trail(p,Wm.i)});
+  const cur=Wm.fin?Wm.s[Wm.s.length-1]:Wm.s[Wm.si];
+  const hd=Wm.fin?cur[cur.length-1]:cur[Wm.i];
+  if(!Wm.fin&&Wm.i===0)h+='<circle cx="'+hd[0]+'" cy="'+hd[1]+'" r="9" fill="#3cc47c" fill-opacity=".35"/>';
+  h+='<text x="'+(hd[0]+5)+'" y="'+(hd[1]-5)+'" font-size="16" text-anchor="middle" dominant-baseline="central">✏️</text>';
+  $('#wsvg').innerHTML=h;
+}
+const wPt=e=>{const r=$('#wsvg').getBoundingClientRect();return[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*140]};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const sv=$('#wsvg');
+sv.onpointerdown=e=>{
+  if(Wm.fin)return;
+  const p=wPt(e),cur=Wm.s[Wm.si];
+  if(dist(p,cur[Wm.i])<20){Wm.act=true;try{sv.setPointerCapture(e.pointerId)}catch(x){}}
+};
+sv.onpointermove=e=>{
+  if(!Wm.act||Wm.fin)return;
+  const p=wPt(e),cur=Wm.s[Wm.si];
+  for(let j=Math.min(Wm.i+10,cur.length-1);j>Wm.i;j--){if(dist(p,cur[j])<14){Wm.i=j;break}}
+  if(Wm.i===cur.length-1){
+    Wm.si++;Wm.i=0;
+    if(Wm.si>=Wm.s.length){
+      Wm.fin=true;Wm.act=false;
+      const more=Wm.n<10;
+      $('#wmsg').textContent=more?'🎉 You wrote '+Wm.n+'! 🎉':'🏆 You wrote all the numbers! 🏆';
+      $('#wnext').textContent=more?'Next number':'Play again';
+      $('#wwin').hidden=false;
+      say(more?W[Wm.n]+'! Great writing!':W[Wm.n]+'! Amazing! You wrote all the numbers!');
+    }
+  }
+  wRender();
+};
+sv.onpointerup=sv.onpointercancel=()=>{Wm.act=false};
+$('#whear').onclick=()=>say(W[Wm.n]);
+$('#wredo').onclick=wLoad;
+$('#wnext').onclick=()=>{Wm.n=Wm.n<10?Wm.n+1:1;wLoad()};
+
+/* ---------- Game 4: Number Worm (type the numbers) ---------- */
+let B={k:1,fin:false};
+function bStart(){
+  B.k=1;B.fin=false;$('#bwin').hidden=true;$('#bscore').textContent='0 / 10';
+  const box=$('#bbody');box.innerHTML='';
+  const hd=document.createElement('div');hd.className='hd';hd.textContent='👀';box.appendChild(hd);
+  for(let k=1;k<=10;k++){
+    const i=document.createElement('input');
+    i.className='seg';i.type='text';i.inputMode='numeric';i.maxLength=2;i.autocomplete='off';
+    i.setAttribute('aria-label','Circle '+k);
+    i.style.transform='translateX('+(k%2?-14:14)+'px)';i.style.background='hsl('+(k*34)+' 85% 82%)';
+    i.dataset.k=k;i.oninput=()=>bInput(i,k);
+    box.appendChild(i);
+  }
+  bMark();say('Fill the worm with the numbers from one to ten');
+}
+function bMark(){
+  document.querySelectorAll('#bbody .seg').forEach(i=>{
+    const k=+i.dataset.k;
+    i.classList.toggle('done',k<B.k);i.classList.toggle('cur',k===B.k&&!B.fin);
+    i.disabled=k!==B.k||B.fin;
+    if(k<B.k)i.value=k;
+  });
+  const c=document.querySelector('#bbody .seg.cur');
+  if(c){c.value='';c.focus();c.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+function bInput(i,k){
+  if(B.fin||k!==B.k)return;
+  const v=i.value.replace(/\D/g,'');i.value=v;
+  if(!v)return;
+  const t=String(k);
+  if(v===t){
+    B.k++;$('#bscore').textContent=k+' / 10';
+    if(k===10){
+      B.fin=true;bMark();
+      $('#bmsg').textContent='🏆 You filled the whole worm! 🏆';$('#bwin').hidden=false;$('#bwin').scrollIntoView({block:'center',behavior:'smooth'});
+      say('Ten! Amazing! You filled the whole worm!');
+    }else{say(W[k]);bMark()}
+  }else if(t.startsWith(v)&&v.length<t.length){
+    /* wait for the second digit */
+  }else{
+    i.classList.add('bad');say('Try again');
+    setTimeout(()=>{i.classList.remove('bad');i.value=''},400);
+  }
+}
+$('#bhear').onclick=()=>say('Fill the worm with the numbers from one to ten');
+$('#bnext').onclick=bStart;
+
+/* ---------- Pages ---------- */
+function route(){
+  const h=location.hash.slice(1),v=['frame','count','worm','wormbody'].includes(h)?h:'home';
+  document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);
+  try{speechSynthesis.cancel()}catch(e){}
+  if(v==='frame')fStart();else if(v==='count')cStart();else if(v==='worm')wStart();else if(v==='wormbody')bStart();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
